@@ -18,6 +18,7 @@ The analysis file then stays as provenance — it is never the source of truth.
 
 | File | When to read |
 |---|---|
+| [MODULARITY_AUDIT.md](MODULARITY_AUDIT.md) | Is BipSale past the sweet spot with six `:core:*` modules (2026-12-09, `ea06a27`)? Good as it is, with two small corrections. B1: fold the one-file `:core:navigation` into `:app`. B2: move `:core:utils`'s spreadsheet half to `:core:data`, its only user. Proposal only |
 | [harness-score-gradle-detection.md](harness-score-gradle-detection.md) | T7 draft: Gradle detection gaps to file upstream against harness-score v1.6.5. Not filed. |
 
 ---
