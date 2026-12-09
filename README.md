@@ -144,7 +144,7 @@ BipSale utiliza **Clean Architecture** com padrão **MVVM** em estrutura modular
 ./gradlew lint
 ```
 
-CI (`.github/workflows/ci.yml`) on push and pull request runs `test`, `detekt`, `ktlintCheck` and `lint`. It decodes `app/google-services.json` from the `GOOGLE_SERVICES_JSON_BASE64` secret. Wrapper validation stays in its own workflow. Scanner exclusions for Gradle-blind checks live in `.harness-score.json`.
+CI (`.github/workflows/ci.yml`) on push and pull request runs `test`, `detekt`, `ktlintCheck` and `lint`. It writes `app/google-services.json` with `tools/ci_google_services.py`: decoded from the `GOOGLE_SERVICES_JSON_BASE64` secret and checked when the secret is set, a placeholder that names no Firebase project when it is not, since none of these tasks talks to Firebase (`python tools/test_ci_google_services.py` pins it). The job uses the Android SDK the runner image ships, with its licences accepted. Wrapper validation stays in its own workflow. Scanner exclusions for Gradle-blind checks live in `.harness-score.json`.
 
 **Code Coverage (Kover):**
 ```bash
