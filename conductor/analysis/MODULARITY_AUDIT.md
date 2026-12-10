@@ -6,9 +6,10 @@ sweet spot, where more modules only add complexity?
 a concrete reason. One does not: `:core:navigation` is a single 32-line file with a single consumer (B1). One mixes
 two unrelated halves with disjoint consumers: `:core:utils` (B2). Neither is urgent, and both are cheap.
 
-**Status: B1 was carried out on 2026-12-10** (PLAN_45 Step 10): `Screen.kt` lives in `:app` as
-`dev.diegoflassa.bipsale.navigation`, and the module is gone. B2 is still a proposal. The audit itself changed
-nothing in this repository. Each candidate is executed only after
+**Status: both candidates were carried out on 2026-12-10.** B1 (PLAN_45 Step 10): `Screen.kt` lives in `:app` as
+`dev.diegoflassa.bipsale.navigation`, and the module is gone. B2 (Step 11): the spreadsheet half and Apache POI live
+in `:core:data`, and `:core:utils` depends on no other project module. The audit itself changed nothing in this
+repository. Each candidate is executed only after
 the owner approves that candidate in writing; approving one approves nothing else. The operator tracks the candidates
 as tasks in the audit plan of the Slotify repository (PLAN_45, Steps 10-11); everything needed to do them is in this
 file. Where this audit and this repository's rules disagree, the rules win.
@@ -62,6 +63,11 @@ If a feature ever needs typed routes, the module comes back on that signal, not 
   and the compiler checks the import.
 
 ## B2 - Send `:core:utils`'s spreadsheet half to `:core:data`, its only user
+
+**Done 2026-12-10**, after the owner's yes. `ExcelExporter` is in `core/data/export/` and `ProductSheet` in
+`core/data/product/`, each in its caller's package, with their tests; POI moved with them, and `:core:data` no longer
+depends on `:core:utils`. `:core:utils` lost POI, Hilt and `:core:domain`, and `feature/history` its unused
+dependency on it. The evidence below is the state before it.
 
 **Signal: "glued together".** `:core:utils` holds two unrelated halves with disjoint consumers.
 

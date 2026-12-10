@@ -45,10 +45,12 @@ dependencies {
     // Backup archive
     implementation(libs.kotlinx.serialization.json)
 
+    // Spreadsheets: the sales export and the product sheet import
+    implementation(libs.apache.poi.ooxml)
+
     // Common
     implementation(libs.ax.core.ktx)
     implementation(project(":core:domain"))
-    implementation(project(":core:utils"))
     implementation(libs.com.jakewharton.timber)
 
     testImplementation(libs.junit)

@@ -5,7 +5,6 @@ import android.net.Uri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.diegoflassa.bipsale.core.domain.product.ProductImportReport
 import dev.diegoflassa.bipsale.core.domain.product.ProductImportRepository
-import dev.diegoflassa.bipsale.core.utils.ProductSheet
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber

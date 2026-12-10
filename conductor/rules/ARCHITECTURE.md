@@ -31,16 +31,17 @@ Rules:
 feature:* → core:domain ← core:data
 feature:* → core:ui | core:qrcode
 app       → all
+core:utils → nothing (log helpers and isDebug, used by app)
 ```
 
 | Module | Owns |
 |---|---|
 | `:app` | `MainActivity`, Hilt `Application`, the routes and `BipSaleNavHost`, the dashboard, export, backup and settings screens |
 | `:core:domain` | Entities, repository interfaces, use cases |
-| `:core:data` | Room (`BipSaleDatabase`, DAOs), Retrofit, mappers, Hilt DI |
+| `:core:data` | Room (`BipSaleDatabase`, DAOs), Retrofit, mappers, Hilt DI, the sales spreadsheet export and the product sheet import (Apache POI) |
 | `:core:ui` | Material 3 theme, shared composables |
 | `:core:qrcode` | QR encode/decode, CameraX scanner UI, printable label rendering |
-| `:core:utils` | Log chunking and release redaction, `isDebug`, the sales spreadsheet export and the product sheet import (POI) |
+| `:core:utils` | Log chunking and release redaction, `isDebug`. Depends on no other project module |
 | `:feature:sales` | POS / checkout |
 | `:feature:products` | Product CRUD + QR generation |
 | `:feature:history` | Sales history + search |

@@ -5,7 +5,6 @@ import android.net.Uri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.diegoflassa.bipsale.core.domain.export.SalesExportRepository
 import dev.diegoflassa.bipsale.core.domain.model.Sale
-import dev.diegoflassa.bipsale.core.utils.ExcelExporter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber

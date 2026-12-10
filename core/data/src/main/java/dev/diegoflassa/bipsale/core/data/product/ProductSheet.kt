@@ -1,4 +1,4 @@
-package dev.diegoflassa.bipsale.core.utils
+package dev.diegoflassa.bipsale.core.data.product
 
 import dev.diegoflassa.bipsale.core.domain.product.ImportedProduct
 import dev.diegoflassa.bipsale.core.domain.product.ProductImportRejection

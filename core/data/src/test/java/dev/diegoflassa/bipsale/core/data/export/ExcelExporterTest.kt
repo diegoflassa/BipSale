@@ -1,4 +1,4 @@
-package dev.diegoflassa.bipsale.core.utils
+package dev.diegoflassa.bipsale.core.data.export
 
 import com.google.common.truth.Truth.assertThat
 import dev.diegoflassa.bipsale.core.domain.model.ItemDiscount

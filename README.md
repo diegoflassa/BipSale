@@ -55,11 +55,11 @@ BipSale utiliza **Clean Architecture** com padrão **MVVM** em estrutura modular
 ├─ :feature:products          — Gerenciamento de produtos e QR
 ├─ :feature:history           — Histórico de transações
 └─ :core
-   ├─ :core:data              — Persistência com Room
+   ├─ :core:data              — Persistência com Room e planilhas
    ├─ :core:ui                — Temas e componentes compartilhados
    ├─ :core:domain            — Modelos de negócio
    ├─ :core:qrcode            — Leitura e geração de QR, etiquetas
-   └─ :core:utils             — Logs e planilhas
+   └─ :core:utils             — Logs
 ```
 
 **Padrão de Estado (MVI/MVVM):**

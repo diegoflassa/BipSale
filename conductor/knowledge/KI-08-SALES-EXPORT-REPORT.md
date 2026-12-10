@@ -1,6 +1,6 @@
 # KI-08: Sales Export Report
 
-**Scope:** `core/utils/ExcelExporter.kt`, `core/domain/model/SalesSummary.kt`, `core/domain/usecase/ExportSalesUseCase.kt`, `core/data/export/`, `app/ui/export/`, the export half of `feature/history/`
+**Scope:** `core/data/export/` (`ExcelExporter.kt` and its caller), `core/domain/model/SalesSummary.kt`, `core/domain/usecase/ExportSalesUseCase.kt`, `app/ui/export/`, the export half of `feature/history/`
 **Last verified:** 2026-08-23
 
 ## Problem
@@ -15,7 +15,7 @@ The spreadsheet is what the business reconciles against. A column that quietly m
 | `core/domain/usecase/ExportSalesUseCase.kt` | Refuses an export with nothing to write; returns how many sales reached the file |
 | `core/domain/export/SalesExportRepository.kt` | Domain seam — the destination crosses it as a `String` URI so the domain stays Android-free |
 | `core/data/export/SalesExportRepositoryImpl.kt` | Opens the picked document, writes off the main thread, logs the totals at the boundary |
-| `core/utils/ExcelExporter.kt` | Renders the workbook |
+| `core/data/export/ExcelExporter.kt` | Renders the workbook |
 | `feature/history/HistoryViewModel.kt` | Owns the export state machine for both screens |
 | `app/ui/export/ExportScreen.kt` | Export-everything screen; delegates to `HistoryViewModel` |
 
@@ -53,7 +53,7 @@ Then a blank separator row and a bold **TOTAIS** row.
 7. **An export with nothing to write is refused**, not written. `sales.none { it.items.isNotEmpty() }` covers both an empty list and sales that carry no lines — the latter would otherwise produce a header-only file reported to the operator as a success.
 8. **Never call POI's `autoSizeColumn`.** It measures text through `java.awt`, which does not exist on Android and throws at runtime. Widths are declared on the `SalesColumn` enum.
 9. **The workbook is written inside `use`**, so a failure part-way through does not leak it.
-10. **Sheet content is Portuguese literals, not string resources.** The workbook is a document with a fixed layout, not UI; `:core:utils` pulls in no resources. This is the one deliberate carve-out from [`UI_RULES §10`](../rules/UI_RULES.md), which scopes to Compose.
+10. **Sheet content is Portuguese literals, not string resources.** The workbook is a document with a fixed layout, not UI; `:core:data` pulls in no resources. This is the one deliberate carve-out from [`UI_RULES §10`](../rules/UI_RULES.md), which scopes to Compose.
 
 ## The flow
 

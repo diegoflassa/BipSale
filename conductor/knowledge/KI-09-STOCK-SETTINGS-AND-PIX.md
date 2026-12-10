@@ -25,7 +25,7 @@ The PIX identity (key, payee name and city) is hardcoded in `PixDefaults` — th
 | `core/qrcode/components/PixQrCard.kt` | Renders the payload as a QR |
 | `core/qrcode/components/QrCodeDialog.kt` | The code at full screen, on a white plate |
 | `feature/sales/components/ProductDetailSheet.kt` | Read-only product info from a cart line |
-| `core/utils/ProductSheet.kt` | Writes the import template, reads a filled one |
+| `core/data/product/ProductSheet.kt` | Writes the import template, reads a filled one |
 | `core/domain/product/ProductImport.kt` | `ImportedProduct`, `ProductImportReport`, rejections |
 | `core/domain/usecase/ImportProductsUseCase.kt` | Reads the sheet and registers the accepted rows |
 

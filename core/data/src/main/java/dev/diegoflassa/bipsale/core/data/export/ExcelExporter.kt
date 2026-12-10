@@ -1,4 +1,4 @@
-package dev.diegoflassa.bipsale.core.utils
+package dev.diegoflassa.bipsale.core.data.export
 
 import dev.diegoflassa.bipsale.core.domain.model.PaymentMethod
 import dev.diegoflassa.bipsale.core.domain.model.PaymentMethodTotal
