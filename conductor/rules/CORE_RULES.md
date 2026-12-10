@@ -144,9 +144,12 @@ when another implementation is highly likely to be used in the future.** Otherwi
     second implementation. A fake that exists only to satisfy an interface no test needs does not count.
   - **Inheritance.** An interface implemented through a sub-interface has the sub-interface's implementations, and a
     narrow role interface that a wider class also implements is a seam of its own.
-- The existing interfaces are reviewed against this rule under [KI-TBD.md](../knowledge/KI-TBD.md) #15. Until that
-  review decides each one, an existing interface is not removed as a side effect of unrelated work (§0); removing
-  one is its own change, backed by the search that shows no class, object or lambda implements it.
+- **Exception - a module the caller cannot see.** An interface stays with one implementation when its caller's
+  module does not depend on the implementation's: `:core:data` implements what `:core:domain` declares, and neither
+  `:core:domain` nor any `:feature:*` depends on it - only `:app` does ([ARCHITECTURE.md](ARCHITECTURE.md)). A class in
+  a module its caller already depends on is its class.
+- An existing interface is not removed as a side effect of unrelated work (§0). Removing one is its own change,
+  backed by the search that shows no class, object or lambda implements it.
 
 ## 6. KI Sync Rule (GLOBAL — MANDATORY)
 
