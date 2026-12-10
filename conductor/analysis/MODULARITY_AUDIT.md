@@ -6,7 +6,9 @@ sweet spot, where more modules only add complexity?
 a concrete reason. One does not: `:core:navigation` is a single 32-line file with a single consumer (B1). One mixes
 two unrelated halves with disjoint consumers: `:core:utils` (B2). Neither is urgent, and both are cheap.
 
-**Status: proposal only.** Nothing in this repository was changed by the audit. Each candidate is executed only after
+**Status: B1 was carried out on 2026-12-10** (PLAN_45 Step 10): `Screen.kt` lives in `:app` as
+`dev.diegoflassa.bipsale.navigation`, and the module is gone. B2 is still a proposal. The audit itself changed
+nothing in this repository. Each candidate is executed only after
 the owner approves that candidate in writing; approving one approves nothing else. The operator tracks the candidates
 as tasks in the audit plan of the Slotify repository (PLAN_45, Steps 10-11); everything needed to do them is in this
 file. Where this audit and this repository's rules disagree, the rules win.
@@ -20,7 +22,7 @@ its file, its signal, what it buys and what it costs.
 
 ## The particularity
 
-Android-only, Hilt, Room, Nav 3. Ten modules and about 13,000 lines of production code:
+Android-only, Hilt, Room, Navigation Compose. Ten modules and about 13,000 lines of production code:
 - **`:app`:** 19 files, 2,258 lines. It also hosts the backup, dashboard, export and settings screens.
 - **Three features:** `sales` 2,423 lines, `products` 2,455, `history` 1,055.
 - **Six `:core:*` modules:** `domain` 960 lines, `data` 1,411, `qrcode` 1,284, `utils` 605, `ui` 530,

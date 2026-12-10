@@ -11,13 +11,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import dev.diegoflassa.bipsale.core.navigation.Screen
 import dev.diegoflassa.bipsale.feature.history.HistoryScreen
 import dev.diegoflassa.bipsale.feature.history.SaleDetailScreen
 import dev.diegoflassa.bipsale.feature.products.AddEditProductScreen
 import dev.diegoflassa.bipsale.feature.products.ProductListScreen
 import dev.diegoflassa.bipsale.feature.sales.CustomerInfoScreen
 import dev.diegoflassa.bipsale.feature.sales.SalesScreen
+import dev.diegoflassa.bipsale.navigation.Screen
 import dev.diegoflassa.bipsale.ui.backup.BackupScreen
 import dev.diegoflassa.bipsale.ui.dashboard.DashboardScreen
 import dev.diegoflassa.bipsale.ui.dashboard.NewSaleEntryViewModel

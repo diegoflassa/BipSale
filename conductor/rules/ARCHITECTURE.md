@@ -14,7 +14,7 @@ Dependencies flow inward only. Outer layers depend on **domain interfaces**, nev
 
 | Layer | Package | Allowed dependencies |
 |---|---|---|
-| **UI** | `feature/<name>/…` | its own ViewModel, `core:ui`, `core:navigation`, Compose |
+| **UI** | `feature/<name>/…` | its own ViewModel, `core:ui`, Compose |
 | **ViewModel** | `feature/<name>/…` | use cases, domain models, Timber. Never a repository directly, never a `NavController` |
 | **Domain** | `core:domain` | Nothing. **Pure Kotlin, zero Android deps.** Holds entities, repository interfaces, use cases. |
 | **Data** | `core:data` | Room, Retrofit, mappers; implements `core:domain` interfaces |
@@ -35,12 +35,12 @@ app       → all
 
 | Module | Owns |
 |---|---|
-| `:app` | `MainActivity`, Hilt `Application`, export UI |
+| `:app` | `MainActivity`, Hilt `Application`, the routes and `BipSaleNavHost`, the dashboard, export, backup and settings screens |
 | `:core:domain` | Entities, repository interfaces, use cases |
 | `:core:data` | Room (`BipSaleDatabase`, DAOs), Retrofit, mappers, Hilt DI |
 | `:core:ui` | Material 3 theme, shared composables |
-| `:core:navigation` | Routes, `BipSaleNavHost` |
 | `:core:qrcode` | QR encode/decode, CameraX scanner UI, printable label rendering |
+| `:core:utils` | Log chunking and release redaction, `isDebug`, the sales spreadsheet export and the product sheet import (POI) |
 | `:feature:sales` | POS / checkout |
 | `:feature:products` | Product CRUD + QR generation |
 | `:feature:history` | Sales history + search |
@@ -66,7 +66,7 @@ Flow: `UI → VM.onIntent() → UseCase → Repository → Room (SSOT) → Flow 
 
 ## Navigation
 
-Nav 3, type-safe. `@Serializable` routes declared in `core/navigation/Screen.kt`. Screens never hold a `NavController` — navigation is triggered through `Effect` or injected `() -> Unit` callbacks.
+Navigation Compose (`androidx.navigation`), type-safe. `@Serializable` routes declared in `app/navigation/Screen.kt`, beside `BipSaleNavHost`, their only consumer. Screens never hold a `NavController` — navigation is triggered through `Effect` or injected `() -> Unit` callbacks.
 
 ## Dependency Injection
 
@@ -111,7 +111,7 @@ For any generic `catch` that does survive — inside a `runCatching` lambda, or 
 
 | Concern | File |
 |---|---|
-| Routes | `core/navigation/Screen.kt` |
+| Routes | `app/navigation/Screen.kt` |
 | Room DB | `core/data/BipSaleDatabase.kt` |
 | Hilt DB module | `core/data/di/DatabaseModule.kt` |
 | Hilt repo module | `core/data/di/RepositoryModule.kt` |

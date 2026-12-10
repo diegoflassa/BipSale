@@ -112,7 +112,7 @@ reading, testing or verifying less.
 
 ## Project Context
 
-**Project:** BipSale — Android POS / sales app. Jetpack Compose + Hilt + Room + Retrofit + Nav 3.
+**Project:** BipSale — Android POS / sales app. Jetpack Compose + Hilt + Room + Retrofit + Navigation Compose.
 
 ## Invariants
 

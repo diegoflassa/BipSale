@@ -1,4 +1,4 @@
-package dev.diegoflassa.bipsale.core.navigation
+package dev.diegoflassa.bipsale.navigation
 
 import kotlinx.serialization.Serializable
 

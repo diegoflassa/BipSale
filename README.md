@@ -50,16 +50,16 @@ BipSale utiliza **Clean Architecture** com padrão **MVVM** em estrutura modular
 **Estrutura de Módulos:**
 
 ```
-:app                          — Ponto de entrada e dashboard
+:app                          — Ponto de entrada, dashboard e navegação
 ├─ :feature:sales             — Fluxo completo de vendas
 ├─ :feature:products          — Gerenciamento de produtos e QR
 ├─ :feature:history           — Histórico de transações
 └─ :core
    ├─ :core:data              — Persistência com Room
-   ├─ :core:navigation        — Navegação centralizada (Nav3)
    ├─ :core:ui                — Temas e componentes compartilhados
    ├─ :core:domain            — Modelos de negócio
-   └─ :core:di                — Configuração de injeção de dependência
+   ├─ :core:qrcode            — Leitura e geração de QR, etiquetas
+   └─ :core:utils             — Logs e planilhas
 ```
 
 **Padrão de Estado (MVI/MVVM):**
@@ -204,7 +204,7 @@ Relatório: `build/reports/kover/html/index.html`
 - **Logging:** `Timber.d()`, `Timber.e()` com tags descritivas
 - **IO:** `DocumentFile` + `runCatching` para storage externo
 - **Use Cases:** Interface + implementação separadas
-- **Navegação:** Nav3 com `@Serializable` em `core/navigation/Screen.kt`
+- **Navegação:** Navigation Compose com rotas `@Serializable` em `app/navigation/Screen.kt`
 
 ### Padrões de Teste
 

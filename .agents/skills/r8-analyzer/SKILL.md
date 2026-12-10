@@ -16,7 +16,7 @@ metadata:
   - optimization
 ---
 
-<!-- BipSale context — Android POS / sales app, 100% Jetpack Compose + Hilt + Room + Retrofit + Nav 3. Two-layer screens (XxxScreen / XxxScreenContent). See conductor/rules/CORE_RULES.md + INSTRUMENTED_TEST_STANDARD.md. -->
+<!-- BipSale context — Android POS / sales app, 100% Jetpack Compose + Hilt + Room + Retrofit + Navigation Compose. Two-layer screens (XxxScreen / XxxScreenContent). See conductor/rules/CORE_RULES.md + INSTRUMENTED_TEST_STANDARD.md. -->
 
 ## Step 1. Setup and configuration check
 

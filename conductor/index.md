@@ -127,7 +127,7 @@ mistyped `trigger` makes the file vanish with no error (§18.1). **Omitting `tri
 
 **What:** Android point-of-sale app. Products are registered with QR codes, scanned into a cart, and checked out against a CPF; sales land in Room and surface in a searchable history with Excel export.
 
-**Stack:** Hilt · Room (SSOT) · Retrofit · Nav 3 · Compose Material 3 · CameraX · Timber · Firebase App Distribution. Convention plugins in `build-logic/`; config SSOT in `build-logic/Configuracoes.kt`; versioning via `version.properties` (`0.0.2-alpha-build_N`). Static analysis: detekt (all modules via `detekt-convention` plugin). Coverage: Kover.
+**Stack:** Hilt · Room (SSOT) · Retrofit · Navigation Compose · Compose Material 3 · CameraX · Timber · Firebase App Distribution. Convention plugins in `build-logic/`; config SSOT in `build-logic/Configuracoes.kt`; versioning via `version.properties` (`0.0.2-alpha-build_N`). Static analysis: detekt (all modules via `detekt-convention` plugin). Coverage: Kover.
 
 **Module graph, layers, MVI, DI, persistence, key files →** [rules/ARCHITECTURE.md](rules/ARCHITECTURE.md)
 
