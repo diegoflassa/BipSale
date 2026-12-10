@@ -1,7 +1,6 @@
 package dev.diegoflassa.bipsale.core.domain.repository
 
 import dev.diegoflassa.bipsale.core.domain.model.Sale
-import dev.diegoflassa.bipsale.core.domain.model.SaleItem
 import kotlinx.coroutines.flow.Flow
 
 interface SaleRepository {

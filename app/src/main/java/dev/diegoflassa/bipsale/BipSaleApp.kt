@@ -2,12 +2,11 @@ package dev.diegoflassa.bipsale
 
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
-import timber.log.Timber
-
 import dev.diegoflassa.bipsale.core.utils.isDebug
 import dev.diegoflassa.bipsale.core.utils.logging.LogRedaction
 import dev.diegoflassa.bipsale.logging.ChunkedDebugTree
 import dev.diegoflassa.bipsale.logging.ReleaseTree
+import timber.log.Timber
 
 @HiltAndroidApp
 class BipSaleApp : Application() {

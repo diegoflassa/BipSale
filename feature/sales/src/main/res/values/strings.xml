@@ -20,7 +20,7 @@
     <string name="discount_dialog_title">Definir Desconto</string>
     <string name="discount_dialog_hint">Porcentagem (0-100)</string>
     <string name="discount_percentage">%1$d%%</string>
-    <string name="sales_discount_out_of_range">Informe um desconto entre 0 e 100%</string>
+    <string name="sales_discount_out_of_range" formatted="false">Informe um desconto entre 0 e 100%</string>
     <string name="sales_unknown_product_code">Nenhum produto cadastrado com esse código</string>
     <string name="sales_catalog_unavailable">Não foi possível carregar os produtos</string>
     <string name="sales_customer_title">Dados do Cliente</string>

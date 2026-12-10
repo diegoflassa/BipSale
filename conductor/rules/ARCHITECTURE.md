@@ -136,4 +136,4 @@ Shared widgets go in `core:ui`. Domain models shared across features live in `co
 - Convention plugins in `build-logic/` (app + library variants).
 - Config SSOT: `build-logic/Configuracoes.kt`.
 - Versioning: `version.properties` (`0.0.2-alpha-build_N`).
-- Static analysis: detekt, applied in `app/build.gradle.kts` only. The ktlint plugin is declared `apply false` at the root and never applied — there is no `ktlintCheck` task (KI-TBD #9). Coverage: `koverHtmlReport`.
+- Static analysis: detekt and ktlint, applied to every module by the convention plugins `detekt-convention` and `ktlint-convention` in `build-logic/` (`:core:domain`, a plain JVM library, applies both directly). ktlint's rules are the root `.editorconfig`; both fail the build on a finding, and CI runs `./gradlew detekt ktlintCheck`. Coverage: `koverHtmlReport`.

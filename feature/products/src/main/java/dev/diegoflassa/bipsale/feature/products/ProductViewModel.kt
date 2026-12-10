@@ -1,18 +1,18 @@
 package dev.diegoflassa.bipsale.feature.products
 
-import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.diegoflassa.bipsale.core.domain.image.ProductImageStore
 import dev.diegoflassa.bipsale.core.domain.model.Product
+import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
 import dev.diegoflassa.bipsale.core.domain.settings.SettingsRepository
 import dev.diegoflassa.bipsale.core.domain.usecase.DeleteProductUseCase
 import dev.diegoflassa.bipsale.core.domain.usecase.GetProductUseCase
 import dev.diegoflassa.bipsale.core.domain.usecase.GetProductsUseCase
-import dev.diegoflassa.bipsale.core.domain.usecase.SaveProductImageUseCase
 import dev.diegoflassa.bipsale.core.domain.usecase.ImportProductsUseCase
 import dev.diegoflassa.bipsale.core.domain.usecase.NoProductsToImport
+import dev.diegoflassa.bipsale.core.domain.usecase.SaveProductImageUseCase
 import dev.diegoflassa.bipsale.core.domain.usecase.SaveProductUseCase
 import dev.diegoflassa.bipsale.core.domain.util.parsePriceInput
 import dev.diegoflassa.bipsale.core.qrcode.LabelData

@@ -21,7 +21,7 @@
     <string name="discount_dialog_title">Set discount</string>
     <string name="discount_dialog_hint">Percentage (0-100)</string>
     <string name="discount_percentage">%1$d%%</string>
-    <string name="sales_discount_out_of_range">Enter a discount between 0 and 100%</string>
+    <string name="sales_discount_out_of_range" formatted="false">Enter a discount between 0 and 100%</string>
     <string name="sales_unknown_product_code">No product is registered under that code</string>
     <string name="sales_catalog_unavailable">Could not load the products</string>
     <string name="sales_customer_title">Customer details</string>

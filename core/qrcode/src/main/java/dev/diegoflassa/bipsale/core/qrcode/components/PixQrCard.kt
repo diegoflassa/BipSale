@@ -26,8 +26,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.diegoflassa.bipsale.core.qrcode.QrGenerator
-import dev.diegoflassa.bipsale.core.ui.theme.BipSaleTheme
 import dev.diegoflassa.bipsale.core.ui.R
+import dev.diegoflassa.bipsale.core.ui.theme.BipSaleTheme
 
 /**
  * The PIX code the customer scans to pay this sale.
@@ -128,4 +128,3 @@ private fun PixQrCardDarkPreview() {
 }
 
 // endregion
-

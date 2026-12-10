@@ -149,11 +149,17 @@ private fun ScannerControls(
                     modifier = Modifier.testTag(QrScannerScreenTestTags.TORCH_BUTTON)
                 ) {
                     Icon(
-                        imageVector = if (torchEnabled) Icons.Default.FlashOn
-                        else Icons.Default.FlashOff,
+                        imageVector = if (torchEnabled) {
+                            Icons.Default.FlashOn
+                        } else {
+                            Icons.Default.FlashOff
+                        },
                         contentDescription = stringResource(
-                            if (torchEnabled) R.string.qr_scanner_torch_off
-                            else R.string.qr_scanner_torch_on
+                            if (torchEnabled) {
+                                R.string.qr_scanner_torch_off
+                            } else {
+                                R.string.qr_scanner_torch_on
+                            }
                         )
                     )
                 }

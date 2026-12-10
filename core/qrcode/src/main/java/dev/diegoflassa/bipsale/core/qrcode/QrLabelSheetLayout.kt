@@ -65,8 +65,10 @@ data class QrLabelSheetLayout(
             val usableWidth = (pageWidthPt - 2 * marginPt).coerceAtLeast(1f)
             val usableHeight = (pageHeightPt - 2 * marginPt).coerceAtLeast(1f)
 
-            val columns = (requestedColumns
-                ?: (usableWidth / TARGET_CELL_WIDTH_PT).toInt()).coerceAtLeast(1)
+            val columns = (
+                requestedColumns
+                    ?: (usableWidth / TARGET_CELL_WIDTH_PT).toInt()
+                ).coerceAtLeast(1)
             val rows = (usableHeight / TARGET_CELL_HEIGHT_PT).toInt().coerceAtLeast(1)
 
             return QrLabelSheetLayout(

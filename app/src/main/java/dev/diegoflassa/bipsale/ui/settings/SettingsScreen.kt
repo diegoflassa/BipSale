@@ -1,6 +1,5 @@
 package dev.diegoflassa.bipsale.ui.settings
 
-import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -43,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.diegoflassa.bipsale.R
+import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
 import dev.diegoflassa.bipsale.core.ui.components.BipSaleTopAppBar
 import dev.diegoflassa.bipsale.core.ui.theme.BipSaleTheme
 import dev.diegoflassa.bipsale.feature.sales.components.ItemDiscountKind
@@ -167,8 +167,6 @@ internal fun SettingsScreenContent(
         }
     }
 }
-
-
 
 @Composable
 private fun AskCustomerRow(

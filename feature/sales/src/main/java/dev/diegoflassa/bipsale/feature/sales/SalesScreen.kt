@@ -19,12 +19,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -53,16 +53,16 @@ import dev.diegoflassa.bipsale.core.domain.model.ItemDiscount
 import dev.diegoflassa.bipsale.core.domain.model.PaymentMethod
 import dev.diegoflassa.bipsale.core.domain.model.SaleItem
 import dev.diegoflassa.bipsale.core.qrcode.QrScannerScreen
+import dev.diegoflassa.bipsale.core.qrcode.components.PixAmountToggle
+import dev.diegoflassa.bipsale.core.qrcode.components.PixQrCard
 import dev.diegoflassa.bipsale.core.ui.components.BipSaleTopAppBar
 import dev.diegoflassa.bipsale.core.ui.theme.BipSaleTheme
 import dev.diegoflassa.bipsale.feature.sales.components.DiscountDialog
 import dev.diegoflassa.bipsale.feature.sales.components.ItemDiscountDialog
 import dev.diegoflassa.bipsale.feature.sales.components.ManualCodeDialog
+import dev.diegoflassa.bipsale.feature.sales.components.ProductDetailSheet
 import dev.diegoflassa.bipsale.feature.sales.components.ProductPickerDialog
 import dev.diegoflassa.bipsale.feature.sales.components.SaleBottomBar
-import dev.diegoflassa.bipsale.core.qrcode.components.PixAmountToggle
-import dev.diegoflassa.bipsale.core.qrcode.components.PixQrCard
-import dev.diegoflassa.bipsale.feature.sales.components.ProductDetailSheet
 import dev.diegoflassa.bipsale.feature.sales.components.SaleItemRow
 
 /** Which overlay the screen is currently showing. Stateless cases, so an enum. */

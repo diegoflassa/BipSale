@@ -28,6 +28,14 @@ sealed class UiText {
         override fun hashCode(): Int = 31 * resId + args.contentHashCode()
 
         override fun toString(): String = "StringResource(resId=$resId, args=${args.contentToString()})"
+
+        /**
+         * A text with no arguments is read as it is written, never through the formatter. The platform's
+         * vararg `getString` runs `String.format` even with nothing to put in, and a literal percent sign -
+         * "entre 0 e 100%" - then throws. Only a text that has arguments is formatted.
+         */
+        inline fun <T> resolve(plain: (Int) -> T, formatted: (Int, Array<out Any>) -> T): T =
+            if (args.isEmpty()) plain(resId) else formatted(resId, args)
     }
 
     // The platform format APIs are vararg-only, so the array copy the spread causes is unavoidable.
@@ -36,7 +44,7 @@ sealed class UiText {
     fun asString(): String {
         return when (this) {
             is DynamicString -> value
-            is StringResource -> stringResource(resId, *args)
+            is StringResource -> resolve({ stringResource(it) }, { id, values -> stringResource(id, *values) })
         }
     }
 
@@ -44,7 +52,7 @@ sealed class UiText {
     fun asString(context: Context): String {
         return when (this) {
             is DynamicString -> value
-            is StringResource -> context.getString(resId, *args)
+            is StringResource -> resolve({ context.getString(it) }, { id, values -> context.getString(id, *values) })
         }
     }
 }

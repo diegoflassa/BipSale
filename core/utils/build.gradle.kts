@@ -12,14 +12,14 @@ android {
 dependencies {
     // Excel Export
     implementation(libs.apache.poi.ooxml)
-    
+
     // Internal
     implementation(project(":core:domain"))
 
     // Hilt
     implementation(libs.com.google.dagger.hilt.android)
     ksp(libs.com.google.dagger.hilt.android.compiler)
-    
+
     // Common
     implementation(libs.ax.core.ktx)
 

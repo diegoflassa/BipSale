@@ -60,4 +60,27 @@ class UiTextTest {
         assertThat(text).contains(someResId.toString())
         assertThat(text).contains("Ana")
     }
+
+    @Test
+    fun `a text with no arguments is read as written, so a literal percent sign survives`() {
+        // The platform's vararg getString formats even with nothing to put in, and these two then throw - the
+        // sale's out-of-range discount message would have crashed the screen instead of showing. The formatter
+        // here stands in for the platform's.
+        for (raw in listOf("Informe um desconto entre 0 e 100%", "Geben Sie einen Rabatt zwischen 0 und 100% ein")) {
+            val text = UiText.StringResource(someResId)
+                .resolve({ raw }, { _, values -> String.format(raw, *values) })
+
+            assertThat(text).isEqualTo(raw)
+        }
+    }
+
+    @Test
+    fun `a text with arguments goes through the formatter`() {
+        val pattern = "%1\$d%%"
+
+        val text = UiText.StringResource(someResId, 15)
+            .resolve({ pattern }, { _, values -> String.format(pattern, *values) })
+
+        assertThat(text).isEqualTo("15%")
+    }
 }

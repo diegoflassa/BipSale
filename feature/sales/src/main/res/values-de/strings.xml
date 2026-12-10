@@ -21,7 +21,7 @@
     <string name="discount_dialog_title">Rabatt festlegen</string>
     <string name="discount_dialog_hint">Prozentsatz (0-100)</string>
     <string name="discount_percentage">%1$d%%</string>
-    <string name="sales_discount_out_of_range">Geben Sie einen Rabatt zwischen 0 und 100% ein</string>
+    <string name="sales_discount_out_of_range" formatted="false">Geben Sie einen Rabatt zwischen 0 und 100% ein</string>
     <string name="sales_unknown_product_code">Unter diesem Code ist kein Produkt registriert</string>
     <string name="sales_catalog_unavailable">Produkte konnten nicht geladen werden</string>
     <string name="sales_customer_title">Kundendaten</string>

@@ -3,11 +3,6 @@ package dev.diegoflassa.bipsale.core.data.backup
 import android.content.Context
 import android.net.Uri
 import androidx.room.Room
-import dev.diegoflassa.bipsale.core.domain.model.ItemDiscount
-import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
-import dev.diegoflassa.bipsale.core.domain.settings.SettingsRepository
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
@@ -16,6 +11,11 @@ import dev.diegoflassa.bipsale.core.data.model.ProductEntity
 import dev.diegoflassa.bipsale.core.data.model.SaleEntity
 import dev.diegoflassa.bipsale.core.data.model.SaleItemEntity
 import dev.diegoflassa.bipsale.core.domain.image.ProductImageStore
+import dev.diegoflassa.bipsale.core.domain.model.ItemDiscount
+import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
+import dev.diegoflassa.bipsale.core.domain.settings.SettingsRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -257,7 +257,7 @@ class BackupRepositoryImplTest {
     }
 
     @Test
-    fun suggestsAZipFileName(): Unit {
+    fun suggestsAZipFileName() {
         assertThat(repository.suggestedFileName()).endsWith(".zip")
         assertThat(repository.suggestedFileName()).startsWith("bipsale-backup-")
     }

@@ -2,15 +2,15 @@ package dev.diegoflassa.bipsale.feature.sales
 
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
-import dev.diegoflassa.bipsale.core.domain.model.ItemDiscount
 import dev.diegoflassa.bipsale.core.domain.image.ProductImageStore
+import dev.diegoflassa.bipsale.core.domain.model.ItemDiscount
 import dev.diegoflassa.bipsale.core.domain.model.PaymentMethod
-import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
-import dev.diegoflassa.bipsale.core.domain.settings.SettingsRepository
 import dev.diegoflassa.bipsale.core.domain.model.Product
 import dev.diegoflassa.bipsale.core.domain.model.Sale
 import dev.diegoflassa.bipsale.core.domain.repository.ProductRepository
 import dev.diegoflassa.bipsale.core.domain.repository.SaleRepository
+import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
+import dev.diegoflassa.bipsale.core.domain.settings.SettingsRepository
 import dev.diegoflassa.bipsale.core.domain.usecase.AddProductByCodeUseCase
 import dev.diegoflassa.bipsale.core.domain.usecase.AddProductByQrUseCase
 import dev.diegoflassa.bipsale.core.domain.usecase.FinalizeSaleUseCase

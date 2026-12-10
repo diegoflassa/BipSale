@@ -1,7 +1,7 @@
 package dev.diegoflassa.bipsale.ui.settings
 
-import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
 import androidx.compose.runtime.Immutable
+import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
 import dev.diegoflassa.bipsale.core.ui.util.UiText
 import dev.diegoflassa.bipsale.feature.sales.components.ItemDiscountKind
 

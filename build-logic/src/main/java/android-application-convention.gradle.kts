@@ -23,6 +23,7 @@ plugins {
     //alias(libs.plugins.com.google.devtools.ksp)
     id("com.google.devtools.ksp")
     id("detekt-convention")
+    id("ktlint-convention")
 }
 
 // Call the initialization method from Configuracoes.

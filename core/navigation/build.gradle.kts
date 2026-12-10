@@ -16,7 +16,7 @@ dependencies {
     implementation(libs.ax.navigation3.runtime)
     implementation(libs.ax.navigation3.ui)
     implementation(libs.ax.navigation3.viewmodel)
-    
+
     // Serialization
     implementation(libs.kotlinx.serialization.json)
 

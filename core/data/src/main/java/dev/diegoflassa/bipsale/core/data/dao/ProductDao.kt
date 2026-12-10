@@ -7,8 +7,6 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import dev.diegoflassa.bipsale.core.data.model.ProductEntity
-import dev.diegoflassa.bipsale.core.data.model.SaleEntity
-import dev.diegoflassa.bipsale.core.data.model.SaleItemEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao

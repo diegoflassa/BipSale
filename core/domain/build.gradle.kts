@@ -2,6 +2,7 @@ plugins {
     id("java-library")
     id("org.jetbrains.kotlin.jvm")
     id("detekt-convention")
+    id("ktlint-convention")
 }
 
 java {

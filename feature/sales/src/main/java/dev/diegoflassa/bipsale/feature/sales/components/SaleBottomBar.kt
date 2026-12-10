@@ -22,8 +22,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.diegoflassa.bipsale.core.domain.model.PaymentMethod
-import dev.diegoflassa.bipsale.feature.sales.R
 import dev.diegoflassa.bipsale.core.ui.theme.BipSaleTheme
+import dev.diegoflassa.bipsale.feature.sales.R
 import dev.diegoflassa.bipsale.feature.sales.SalesScreenTestTags
 
 @Composable

@@ -1,8 +1,8 @@
 package dev.diegoflassa.bipsale.core.utils
 
 import dev.diegoflassa.bipsale.core.domain.product.ImportedProduct
-import dev.diegoflassa.bipsale.core.domain.product.ProductImportReport
 import dev.diegoflassa.bipsale.core.domain.product.ProductImportRejection
+import dev.diegoflassa.bipsale.core.domain.product.ProductImportReport
 import dev.diegoflassa.bipsale.core.domain.util.parseDecimalInput
 import org.apache.poi.ss.usermodel.Cell
 import org.apache.poi.ss.usermodel.CellType

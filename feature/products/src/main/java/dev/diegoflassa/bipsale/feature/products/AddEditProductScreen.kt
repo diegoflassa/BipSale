@@ -24,9 +24,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -47,9 +48,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
 import dev.diegoflassa.bipsale.core.qrcode.LabelData
 import dev.diegoflassa.bipsale.core.qrcode.QrGenerator
-import dev.diegoflassa.bipsale.core.domain.settings.AppSettings
 import dev.diegoflassa.bipsale.core.qrcode.QrLabelSheetLayout
 import dev.diegoflassa.bipsale.core.qrcode.QrLabelSheetRenderer
 import dev.diegoflassa.bipsale.core.qrcode.QrLabelTypography
@@ -68,9 +69,11 @@ fun AddEditProductScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
+    // Resource values come from LocalResources, which follows a configuration change; the context's would not.
+    val resources = LocalResources.current
     val printer = remember { QrLabelPrinter(QrLabelSheetRenderer(QrGenerator())) }
 
-    LaunchedEffect(viewModel, context) {
+    LaunchedEffect(viewModel, context, resources) {
         viewModel.effect.collect { effect ->
             when (effect) {
                 is ProductContract.Effect.NavigationBack -> onBack()
@@ -81,7 +84,7 @@ fun AddEditProductScreen(
                 is ProductContract.Effect.PrintLabels ->
                     printer.print(
                         context,
-                        context.getString(R.string.products_qr_labels_title),
+                        resources.getString(R.string.products_qr_labels_title),
                         effect.labels,
                         effect.requestedColumns,
                         effect.typography
@@ -147,8 +150,11 @@ internal fun AddEditProductContent(
         topBar = {
             BipSaleTopAppBar(
                 title = stringResource(
-                    if (isEdit) R.string.products_edit_product
-                    else R.string.products_new_product
+                    if (isEdit) {
+                        R.string.products_edit_product
+                    } else {
+                        R.string.products_new_product
+                    }
                 ),
                 navigationIcon = {
                     IconButton(

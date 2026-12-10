@@ -143,11 +143,11 @@ class HistoryViewModel @Inject constructor(
         val state = _uiState.value
         val sale = state.sales.firstOrNull { it.id == state.pixSaleId }
         val payload = if (sale != null) buildPixPayload(sale, carriesAmount) else null
-        
-        _uiState.update { 
+
+        _uiState.update {
             it.copy(pixCarriesAmount = carriesAmount, pixPayload = payload)
         }
-        
+
         Timber.d(
             "[BipSale][History] PIX amount mode toggled carriesAmount=%b",
             carriesAmount

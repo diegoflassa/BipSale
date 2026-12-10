@@ -37,7 +37,6 @@ Failing any of these blocks the merge.
 |---|---|
 | Hosted CI | Solo project; instrumented coverage needs real camera hardware. |
 | Coverage thresholds | There is no coverage to threshold yet. Revisit once [`TEST_COVERAGE.md`](../knowledge/TEST_COVERAGE.md) has non-zero rows. |
-| detekt/ktlint as blocking | Reviewed manually before push. |
 
 ---
 
