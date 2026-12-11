@@ -10,9 +10,9 @@ two unrelated halves with disjoint consumers: `:core:utils` (B2). Neither is urg
 `dev.diegoflassa.bipsale.navigation`, and the module is gone. B2 (Step 11): the spreadsheet half and Apache POI live
 in `:core:data`, and `:core:utils` depends on no other project module. The audit itself changed nothing in this
 repository. Each candidate is executed only after
-the owner approves that candidate in writing; approving one approves nothing else. The operator tracks the candidates
-as tasks in the audit plan of the Slotify repository (PLAN_45, Steps 10-11); everything needed to do them is in this
-file. Where this audit and this repository's rules disagree, the rules win.
+the owner approves that candidate in writing; approving one approves nothing else. The candidates' tasks and their
+execution log are in [the archived plan](../plannings/archived/modularity_audit_plan.md) (PLAN_45, Steps 10-11). Where
+this audit and this repository's rules disagree, the rules win.
 
 **Source of the principle** (opinion, not a contract): a module exists at every scale - function, class, package,
 library. The signals to split are **duplicated code**, **a function or class doing more than one thing**, and anything
