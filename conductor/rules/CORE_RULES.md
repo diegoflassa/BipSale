@@ -72,6 +72,7 @@ single lookup for all of them. Load only the file the row points at.
 
 | **26** | [Root-Cause Bug Fixes](#26-root-cause-bug-fixes-global--mandatory) *(M)* | — |
 | **27** | [A Tracked File Never Points at an Ignored One](DOC_GOVERNANCE.md#27-a-tracked-file-never-points-at-an-ignored-one-global---mandatory) *(M)* | [DOC_GOVERNANCE](DOC_GOVERNANCE.md) |
+| **28** | [Android CLI and SDK Command-Line Tooling](GRADLE_RULES.md#28-android-cli-and-sdk-command-line-tooling) | [GRADLE_RULES](GRADLE_RULES.md) |
 
 *(M) = MANDATORY. "—" in the last column means this file.*
 

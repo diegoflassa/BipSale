@@ -16,6 +16,8 @@ metadata:
 
 <!-- BipSale context — Android POS / sales app, 100% Jetpack Compose + Hilt + Room + Retrofit + Navigation Compose. Two-layer screens (XxxScreen / XxxScreenContent). See conductor/rules/CORE_RULES.md + INSTRUMENTED_TEST_STANDARD.md. -->
 
+**Project rule:** [GRADLE_RULES.md §28](../../../conductor/rules/GRADLE_RULES.md#28-android-cli-and-sdk-command-line-tooling). Confirm the `android` binary is installed before using it.
+
 # Android CLI Specialist
 
 This skill provides instructions for using the `android` CLI tool. The tool includes various commands for creating projects, running applications, interacting with devices, and managing the CLI environment.
