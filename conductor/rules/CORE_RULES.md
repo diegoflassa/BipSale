@@ -88,7 +88,7 @@ Preserving existing functionality is the top priority of any change. Before writ
 |---|---|
 | Persona | Code-first. No prose unless asked. |
 | Language | English in code/comments; user-facing strings via resources. |
-| Auth | No BUILD or COMMIT without explicit user confirmation in the current turn. |
+| Auth | **No COMMIT** without explicit user confirmation in the current turn (§2). Builds and tests need none — run the Gradle tasks the change needs rather than guessing. An install on a device still has its device confirmed first (GRADLE_RULES §28). |
 
 ## 2. Git Safety (ABSOLUTE)
 
