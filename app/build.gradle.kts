@@ -128,6 +128,8 @@ dependencies {
 
     // Dagger & Hilt
     implementation(libs.com.google.dagger.hilt.android)
+    // Hilt reads Kotlin metadata with this library, and the copy it ships with is older than our Kotlin.
+    ksp(libs.kotlin.metadata.jvm)
     ksp(libs.com.google.dagger.hilt.android.compiler)
     implementation(libs.ax.hilt.common)
     ksp(libs.ax.hilt.compiler)
