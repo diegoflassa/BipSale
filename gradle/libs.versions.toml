@@ -20,7 +20,7 @@ firebase-crashlytics-gradle = "3.0.8"
 firebase-perf-plugin = "2.0.2"
 
 #Common
-core-ktx = "1.19.1"
+core-ktx = "1.20.0"
 material = "1.14.0"
 ui-text-google-fonts = "1.13.1"
 
@@ -178,7 +178,7 @@ jlleitschuh-ktlint = "15.0.1"
 arturbosch-detekt = "1.23.8"
 
 #Common
-com-google-devtools-ksp = "2.3.3"
+com-google-devtools-ksp = "2.3.16"
 
 [libraries]
 

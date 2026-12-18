@@ -40,7 +40,11 @@ if (keystorePropertiesFile.exists()) {
 // Configure the main Android Application extension
 configure<com.android.build.api.dsl.ApplicationExtension> {
     namespace = Configuracoes.APPLICATION_ID
-    compileSdk = Configuracoes.COMPILE_SDK
+    compileSdk {
+        version = release(Configuracoes.COMPILE_SDK) {
+            minorApiLevel = Configuracoes.COMPILE_SDK_MINOR
+        }
+    }
     buildToolsVersion = Configuracoes.BUILD_TOOLS_VERSION
 
     println("Setted versionCode to: ${Configuracoes.VERSION_CODE}")

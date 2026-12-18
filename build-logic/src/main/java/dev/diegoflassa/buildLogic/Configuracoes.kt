@@ -11,6 +11,7 @@ object Configuracoes {
     const val APPLICATION_ID = "$DIEGOFLASSA_ID.bipsale"
     const val MINIMUM_SDK = 29
     const val COMPILE_SDK = 37
+    const val COMPILE_SDK_MINOR = 1
     const val TARGET_SDK = 37
     const val BUILD_TOOLS_VERSION = "36.1.0"
 
