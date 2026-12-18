@@ -12,6 +12,7 @@ The category is a concise Portuguese label (e.g. `Testado:`, `Corrigido:`, `Plan
 
 ## Unreleased
 
+- Regra (CORE_RULES §13): a exigência de `Migration`, de teste de migração e do conjunto de testes de migração fica suspensa enquanto nenhuma versão do app tiver sido lançada, e volta a valer na primeira versão publicada; o fallback destrutivo continua proibido; sincronizada a partir do Comiqueta, que decidiu em 2026-12-18 não manter migrações antes do lançamento (CORE_RULES §15)
 - Corrigido: o Hilt volta a processar o app com o Kotlin 2.5.0 - o `kotlin-metadata-jvm`, na versão do Kotlin, entra no caminho do KSP do app, porque o que vem com o Dagger 2.61 só lê metadados até a 2.4.0; sem ele, `:app:hiltJavaCompileDebug` falhava e derrubava a etapa de testes do CI
 - Corrigido: o app e as bibliotecas passam a compilar contra o Android 37.1 (`compileSdk` 37 com `minorApiLevel` 1), que o Compose 1.13.1 exige; com o 37.0, a tarefa `checkDebugAarMetadata` recusava sete dependências
 - Regra (AI_BEHAVIOR §7): as mensagens de commit deixaram de levar a linha `Co-Authored-By` de um assistente de IA, mesmo quando a ferramenta a pede por padrão; o `COMMIT_TEMPLATE.md` diz o mesmo, e o `.claude/settings.json` desliga a atribuição de commit do Claude Code (`attribution.commit` vazio). Cada projeto com mudanças passa a receber uma única mensagem de commit, que cobre tudo o que está por commitar.
